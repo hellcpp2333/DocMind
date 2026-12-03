@@ -1,0 +1,30 @@
+# 忽略本地运行产物、密钥与大型二进制，禁止提交真实配置。
+# IDE
+.idea/
+.vscode/
+*.swp
+
+# Go 构建与测试缓存（本仓库自定义位置）
+.gocache/
+.gotmp/
+*.exe
+*.test
+
+# Node
+node_modules/
+npm-debug.log*
+
+# 前端构建产物与包管理缓存
+vue-frontend/dist/
+.npm-cache/
+
+# 真实配置含密钥（数据库、OSS、API Key、JWT 等），只提交 example
+config/config.toml
+
+# 模型与推理运行库（体积大，见 README「模型准备」单独下载）
+models/
+onnxruntime/
+
+# 系统文件
+Thumbs.db
+.DS_Store

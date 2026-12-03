@@ -1,0 +1,83 @@
+[mainConfig]
+host = "0.0.0.0"
+port = 8080
+appName = "DocMind"
+
+[redisConfig]
+host = "127.0.0.1"
+port = 6379
+db = 0
+password = ""
+
+[mysqlConfig]
+host = "127.0.0.1"
+port = 3306
+user = "app"
+password = "change-me"
+databaseName = "docmind"
+charset = "utf8mb4"
+
+[jwtConfig]
+key = "change-me"
+issuer = "docmind"
+subject = "docmind"
+expire_duration = 24
+
+[kafkaConfig]
+brokers = ["127.0.0.1:9092"]
+topic = "messages"
+consumerGroup = "docmind"
+clientId = "docmind"
+allowAutoTopicCreate = true
+
+[ossConfig]
+endpoint = "oss-cn-hangzhou.aliyuncs.com"
+bucket = "change-me"
+publicEndpoint = "https://change-me.example.com"
+accessKeyId = "change-me"
+accessKeySecret = "change-me"
+objectPrefix = "documents"
+
+[ragModelConfig]
+apiKey = "change-me"
+embeddingModel = "text-embedding-v3"
+chatModelName = "qwen-plus"
+baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1"
+dimension = 1024
+
+[mineru]
+baseUrl = "https://mineru.example.com"
+apiToken = "change-me"
+requestTimeoutSeconds = 30
+taskTimeoutSeconds = 900
+pollIntervalSeconds = 5
+
+[milvus]
+address = "http://127.0.0.1:19530"
+username = "root"
+password = "change-me"
+token = ""
+database = "default"
+collection = "rag_documents"
+dimension = 1024
+metricType = "COSINE"
+candidateTopK = 20
+topN = 5
+timeoutSeconds = 30
+
+[ragRerank]
+enabled = true
+baseUrl = "https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank"
+apiKey = "change-me"
+model = "gte-rerank-v2"
+candidateTopK = 20
+topN = 5
+timeoutSeconds = 30
+maxRetries = 2
+failurePolicy = "useVectorResults"
+
+[documentChunk]
+maxCharacters = 1200
+overlapChars = 120
+minCharacters = 1
+preserveHeading = true

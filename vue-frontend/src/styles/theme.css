@@ -1,0 +1,80 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Notion 风格令牌：:root 为规范亮色，.dark 为项目适配的 Notion 暗色。 */
+:root {
+  --ns-bg-page: #f7f6f3;
+  --ns-bg-panel: #ffffff;
+  --ns-bg-hover: #efedea;
+  --ns-bg-active: #e3e1db;
+  --ns-border: #e3e2e0;
+  --ns-text: #37352f;
+  --ns-text-secondary: #5f5e5b;
+  --ns-text-muted: #9b9a97;
+  --ns-accent: #2eaadc;
+  --ns-accent-strong: #2383e2;
+  color-scheme: light;
+}
+
+.dark {
+  --ns-bg-page: #191919;
+  --ns-bg-panel: #202020;
+  --ns-bg-hover: #2f2f2f;
+  --ns-bg-active: #353535;
+  --ns-border: #373737;
+  --ns-text: #e9e9e7;
+  --ns-text-secondary: #9b9a97;
+  --ns-text-muted: #6f6e69;
+  --ns-accent: #2eaadc;
+  --ns-accent-strong: #4da3d4;
+  color-scheme: dark;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+}
+
+body {
+  background: var(--ns-bg-page);
+  color: var(--ns-text);
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* 侧边栏：纸面底色 + 右侧 1px 分隔，不做毛玻璃。 */
+.nv-sidebar {
+  background: var(--ns-bg-page);
+  border-right: 1px solid var(--ns-border);
+}
+
+/* 面板：白色纸面 + 1px 分隔。 */
+.nv-panel {
+  background: var(--ns-bg-panel);
+  border-bottom: 1px solid var(--ns-border);
+}
+
+/* 滚动条保持低调。 */
+*::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+*::-webkit-scrollbar-thumb {
+  background: var(--ns-border);
+  border-radius: 4px;
+}
+*::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+/* 文档工具禁止位移动画；减少动态效果时仅保留颜色/透明度过渡。 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition-property: color, background-color, border-color, opacity !important;
+  }
+}
