@@ -38,7 +38,7 @@
 ├── common/                  # kafka / milvus / alioss / redis / mysql / aihelper / tts / rerank / documentparser / chunker / onnx 图像
 ├── utils/                   # 校验与转换工具
 ├── openspec/                # 变更提案与规格工件
-└── vue-frontend/            # 前端工程（独立 npm 项目）
+└── vue-frontend/            # 前端工程
 ```
 
 ## 快速开始
@@ -78,7 +78,7 @@ npm run typecheck  # vue-tsc --noEmit
 
 ## 配置
 
-所有配置集中在 `config/config.toml`（**含密钥，已加入 .gitignore**）。关键段落：
+所有配置集中在 `config/config.toml`。关键段落：
 
 | 段 | 用途 |
 |----|------|
